@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBS · DESIGN.md preview</title>
+<style>
+  :root{
+    --ubs-navy:#00205B;--ubs-orange:#FE6B00;--ubs-silver:#828789;
+    --ubs-grey-50:#9D9D9C;--ubs-grey-35:#BDBCBD;--ubs-grey-20:#DADADA;--ubs-grey-10:#ECECEC;
+    --ubs-ink:#231F20;--text-muted:#5F6466;
+    --font-sans:"Univers Pro","Univers LT Pro",Univers,Arial,Helvetica,sans-serif;
+    --font-condensed:"Univers Pro Condensed","Univers LT Pro Condensed","Univers Condensed",Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans);font-weight:300;color:var(--ubs-ink);line-height:1.6;background:#fff}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  h1,h2{font-family:var(--font-condensed);font-weight:700;color:var(--ubs-navy);margin:0}
+  h3{font-family:var(--font-condensed);font-weight:400;color:var(--ubs-navy);margin:0 0 8px}
+  .label{font:700 13px/1.3 var(--font-condensed);text-transform:uppercase;letter-spacing:.04em;color:var(--ubs-navy)}
+
+  /* Hero with 45° geometry */
+  .hero{position:relative;background:var(--ubs-navy);color:#fff;min-height:520px;overflow:hidden}
+  .hero::before{content:"";position:absolute;left:0;bottom:0;width:240px;height:240px;background:var(--ubs-silver);clip-path:polygon(0 0,100% 100%,0 100%)}
+  .hero::after{content:"";position:absolute;left:0;bottom:240px;width:110px;height:110px;background:var(--ubs-orange);clip-path:polygon(0 0,100% 100%,0 100%)}
+  .hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:520px;padding-top:32px;padding-bottom:48px}
+  .hero-logo{height:44px}
+  .hero-claim{height:40px;margin-top:20px}
+  .hero-title{align-self:flex-end;text-align:right;font:700 56px/1 var(--font-condensed);text-transform:uppercase}
+  .hero-title span{display:block;font-weight:400}
+  .hero-title em{display:block;font-style:normal;color:var(--ubs-orange);font-size:120px;line-height:.95}
+
+  .band{background:var(--ubs-navy);color:#fff;padding:18px 0;margin-top:72px}
+  .band h2{color:#fff;font:300 28px/1.2 var(--font-sans)}
+  .band h2 b{color:var(--ubs-orange);font-family:var(--font-condensed);font-weight:400;margin-right:10px}
+  section .wrap{padding-top:40px}
+
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .sw{border:1px solid var(--ubs-grey-20);border-radius:8px;overflow:hidden;font-size:13px}
+  .sw i{display:block;height:96px}
+  .sw div{padding:10px 12px}
+  .sw strong{font-family:var(--font-condensed);font-weight:700;color:var(--ubs-navy);display:block}
+
+  .type-row{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--ubs-grey-20);align-items:baseline}
+  .type-row .meta{font-size:13px;color:var(--text-muted)}
+
+  .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .logo-tile{border:1px solid var(--ubs-grey-20);border-radius:8px;height:160px;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
+  .logo-tile img{max-width:100%;max-height:90px}
+  .logo-tile small{position:absolute;left:12px;bottom:8px;font-size:11px;color:var(--text-muted)}
+  .logo-tile.dark{background:var(--ubs-navy);border-color:var(--ubs-navy)}
+  .logo-tile.dark small{color:var(--ubs-grey-35)}
+
+  .btn{display:inline-block;border:0;border-radius:6px;padding:12px 24px;font:700 15px/1 var(--font-condensed);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;margin:0 12px 12px 0}
+  .btn-primary{background:var(--ubs-orange);color:#fff}.btn-primary:hover{background:#E05E00}
+  .btn-secondary{background:var(--ubs-navy);color:#fff}.btn-secondary:hover{background:#001640}
+  .btn-outline{background:transparent;color:var(--ubs-navy);box-shadow:inset 0 0 0 2px var(--ubs-navy)}
+  .btn-a11y{background:var(--ubs-orange);color:var(--ubs-navy)}
+  .btn:focus-visible{outline:2px solid var(--ubs-orange);outline-offset:2px}
+
+  .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .card{border:1px solid var(--ubs-grey-20);border-radius:8px;overflow:hidden;position:relative;background:#fff}
+  .card .img{height:150px;background:var(--ubs-grey-10);display:flex;align-items:center;justify-content:center;color:var(--ubs-navy);font-family:var(--font-condensed)}
+  .card .body{padding:24px}
+  .card .corner{position:absolute;top:0;right:0;width:48px;height:48px;background:var(--ubs-orange);clip-path:polygon(0 0,100% 0,100% 100%)}
+  .card p{margin:0 0 16px;font-size:15px}
+
+  table.spec{width:100%;border-collapse:collapse;font-size:14px}
+  .spec th{background:var(--ubs-navy);color:#fff;text-align:left;font:700 13px/1.3 var(--font-condensed);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px}
+  .spec td{padding:10px 14px}
+  .spec tr:nth-child(even) td{background:var(--ubs-grey-10)}
+  .spec td:first-child{font-weight:400;color:var(--ubs-navy)}
+
+  .social{max-width:720px;aspect-ratio:2362/1265;border:1px solid var(--ubs-grey-20);display:grid;grid-template-rows:1fr auto}
+  .social .img{background:var(--ubs-grey-10);display:flex;align-items:center;justify-content:center;color:var(--ubs-navy);font-size:28px;border-bottom:4px solid var(--ubs-orange)}
+  .social .bar{position:relative;height:84px;background:var(--ubs-navy);display:flex;align-items:center;justify-content:flex-end;padding:0 32px}
+  .social .bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 84px) 100%,0 100%)}
+  .social .bar img{position:absolute;left:18px;height:30px;max-width:26%}
+  .social .bar span{color:#fff;font-size:clamp(18px,3.6vw,30px)}
+  .social .bar b{color:var(--ubs-orange);font-family:var(--font-condensed)}
+
+  .sig{font:10pt/1.5 Arial,Helvetica,sans-serif;color:#9D9D9C;border:1px solid var(--ubs-grey-20);border-radius:8px;padding:20px}
+  .sig .n{color:#00205B;font-weight:700}.sig .v{color:#00205B}.sig .s{color:#FE6B00}.sig b{font-weight:700}
+
+  footer{margin-top:96px;background:var(--ubs-grey-10);padding:18px 0;font-size:12px;color:var(--ubs-navy)}
+  footer .wrap{display:flex;align-items:center;gap:16px}
+  footer hr{flex:1;border:0;border-top:1px solid var(--ubs-orange);margin:0}
+  @media (max-width:900px){.hero-title{font-size:36px}.hero-title em{font-size:72px}.type-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img class="hero-logo" src="assets/logos/ubs-wordmark-on-dark-two-tone.svg" alt="United Barcode Systems">
+      <br><img class="hero-claim" src="assets/logos/ubs-claim-the-right-choice-white.svg" alt="The right choice">
+    </div>
+    <div class="hero-title"><span>Design system</span>DESIGN.md<em>v1.0</em></div>
+  </div>
+</header>
+
+<div class="band"><div class="wrap"><h2><b>B.2</b>Colores corporativos</h2></div></div>
+<section><div class="wrap">
+  <div class="swatches">
+    <div class="sw"><i style="background:#00205B"></i><div><strong>UBS Navy</strong>#00205B · P 281 C<br>Principal</div></div>
+    <div class="sw"><i style="background:#FE6B00"></i><div><strong>UBS Orange</strong>#FE6B00 · P 1505 C<br>Acento / CTA</div></div>
+    <div class="sw"><i style="background:#828789"></i><div><strong>Silver</strong>#828789 · P 877 C<br>Gris logo</div></div>
+    <div class="sw"><i style="background:#9D9D9C"></i><div><strong>Grey 50%</strong>#9D9D9C</div></div>
+    <div class="sw"><i style="background:#BDBCBD"></i><div><strong>Grey 35%</strong>#BDBCBD</div></div>
+    <div class="sw"><i style="background:#DADADA"></i><div><strong>Grey 20%</strong>#DADADA</div></div>
+    <div class="sw"><i style="background:#ECECEC"></i><div><strong>Grey 10%</strong>#ECECEC</div></div>
+    <div class="sw"><i style="background:#231F20"></i><div><strong>Ink</strong>#231F20 · Texto</div></div>
+    <div class="sw"><i style="background:linear-gradient(135deg,#00205B,#073275)"></i><div><strong>Navy gradient</strong>135° #00205B→#073275</div></div>
+  </div>
+</div></section>
+
+<div class="band"><div class="wrap"><h2><b>B.3</b>Tipografía</h2></div></div>
+<section><div class="wrap">
+  <div class="type-row"><div class="meta">Univers Pro 67 Condensed Bold<br>Títulos · 44px uppercase</div><h1 style="font-size:44px;text-transform:uppercase">Inkjet de alta resolución</h1></div>
+  <div class="type-row"><div class="meta">Univers Pro 57 Condensed<br>Subtítulos · 24px</div><h3 style="font-size:24px">Imprime en cualquier superficie</h3></div>
+  <div class="type-row"><div class="meta">Univers Pro 45 Light<br>Cuerpo · 16px / 1.6</div><p style="margin:0">APLINK HRX BiColor es la nueva generación de impresoras de inyección de tinta GrayScale de alta resolución, diseñadas para imprimir en dos colores diferentes.</p></div>
+  <div class="type-row"><div class="meta">Univers Pro 55 Roman<br>Destacados · 16px</div><p style="margin:0;font-weight:400">Hasta 220 m/min y 30 impresiones por segundo.</p></div>
+  <div class="type-row"><div class="meta">Label · Condensed Bold 13px</div><div class="label">Características de la impresora</div></div>
+  <p class="meta" style="font-size:13px;color:var(--text-muted)">Si Univers no está instalada, este preview se muestra en Arial (el fallback oficial).</p>
+</div></section>
+
+<div class="band"><div class="wrap"><h2><b>A.3</b>Logotipo · variaciones</h2></div></div>
+<section><div class="wrap">
+  <div class="logos">
+    <div class="logo-tile"><img src="assets/logos/ubs-logo-horizontal-en.svg" alt=""><small>ubs-logo-horizontal-en · fondo blanco (por defecto)</small></div>
+    <div class="logo-tile"><img src="assets/logos/ubs-logo-horizontal-es.svg" alt=""><small>ubs-logo-horizontal-es</small></div>
+    <div class="logo-tile"><img src="assets/logos/ubs-logo-vertical-es.svg" alt="" style="max-height:120px"><small>ubs-logo-vertical-es</small></div>
+    <div class="logo-tile"><img src="assets/logos/ubs-wordmark-es.svg" alt=""><small>ubs-wordmark-es · sin pastilla</small></div>
+    <div class="logo-tile dark"><img src="assets/logos/ubs-wordmark-on-dark-two-tone.svg" alt=""><small>ubs-wordmark-on-dark-two-tone · sin pastilla</small></div>
+    <div class="logo-tile dark"><img src="assets/logos/ubs-wordmark-on-dark-white.svg" alt=""><small>ubs-wordmark-on-dark-white</small></div>
+    <div class="logo-tile dark"><img src="assets/logos/ubs-claim-the-right-choice-white.svg" alt=""><small>ubs-claim-the-right-choice-white</small></div>
+  </div>
+</div></section>
+
+<div class="band"><div class="wrap"><h2><b>C</b>Componentes</h2></div></div>
+<section><div class="wrap">
+  <p class="label">Botones</p>
+  <button class="btn btn-primary">Contactar ahora</button>
+  <button class="btn btn-secondary">Ver catálogo</button>
+  <button class="btn btn-outline">Descargar ficha</button>
+  <button class="btn btn-a11y">CTA accesible (AA)</button>
+
+  <p class="label" style="margin-top:32px">Cards</p>
+  <div class="grid3">
+    <div class="card"><div class="img">Imagen de equipo</div><span class="corner"></span><div class="body"><h3 style="font-weight:700">APLINK HRX BiColor</h3><p>Impresión GrayScale en dos colores. Ideal para pictogramas CLP.</p><button class="btn btn-primary" style="margin:0">Más info</button></div></div>
+    <div class="card"><div class="img">Imagen de aplicación</div><div class="body"><h3 style="font-weight:700">APLINK MRX72e</h3><p>¡Márcalo todo! Hasta 110 m/min y 72 mm de altura de impresión.</p><button class="btn btn-outline" style="margin:0">Ficha técnica</button></div></div>
+  </div>
+
+  <p class="label" style="margin-top:32px">Tabla de especificaciones</p>
+  <table class="spec">
+    <tr><th>Característica</th><th>Valor</th></tr>
+    <tr><td>Altura de impresión</td><td>Hasta 72 mm (2,83")</td></tr>
+    <tr><td>Velocidad de impresión</td><td>Hasta 220 m/min</td></tr>
+    <tr><td>Resolución</td><td>De 90 a 180 dpi (vertical), hasta 1440 dpi (horizontal)</td></tr>
+    <tr><td>Comunicaciones</td><td>USB 2.0, Ethernet, placa I/O</td></tr>
+  </table>
+</div></section>
+
+<div class="band"><div class="wrap"><h2><b>D</b>Digital</h2></div></div>
+<section><div class="wrap">
+  <p class="label">Post redes sociales · 2362 × 1265 px</p>
+  <div class="social">
+    <div class="img">Imagen</div>
+    <div class="bar"><img src="assets/logos/ubs-wordmark-es.svg" alt=""><span>Título del <b>Post</b></span></div>
+  </div>
+
+  <p class="label" style="margin-top:32px">Firma de email · Arial 10pt</p>
+  <div class="sig">
+    <span class="n">Nombre Apellido</span> <span class="s">|</span> Cargo <span class="s">|</span> <b>United</b> <b class="n">Barcode Systems</b><br>
+    Pol. Industrial Els Garrofers, Avda Progrés 56 <span class="s">|</span> 08340 Vilassar de Mar - Barcelona - Spain<br>
+    phone: <span class="v">+34 937 540 410</span> <span class="s">|</span> email: <span class="v">nombre.apellido@ubscode.com</span> <span class="s">|</span> website: <span class="v">www.ubscode.com</span>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>United Barcode Systems &nbsp;|&nbsp; DESIGN.md v1.0</span><hr><span>www.ubscode.com</span></div></footer>
+</body>
+</html>
